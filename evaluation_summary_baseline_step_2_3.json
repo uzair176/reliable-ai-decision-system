@@ -1,0 +1,12 @@
+{
+  "total_tests": 26,
+  "answerable_tests": 20,
+  "abstention_tests": 6,
+  "passed_tests": 25,
+  "failed_tests": 1,
+  "top_1_retrieval_accuracy": 100.0,
+  "top_k_retrieval_accuracy": 100.0,
+  "source_accuracy": 95.0,
+  "answer_accuracy": 95.0,
+  "abstention_accuracy": 100.0
+}

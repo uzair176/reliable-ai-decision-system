@@ -1,0 +1,1205 @@
+{
+  "generated_at": "2026-08-12T10:03:45.712883+00:00",
+  "dataset": "evaluation_dataset.json",
+  "top_k": 3,
+  "scoring_method": "Deterministic source, text-keyword, citation, and fact-group checks; no LLM judge.",
+  "summary": {
+    "total_tests": 26,
+    "answerable_tests": 20,
+    "abstention_tests": 6,
+    "passed_tests": 26,
+    "failed_tests": 0,
+    "top_1_retrieval_accuracy": 100.0,
+    "top_k_retrieval_accuracy": 100.0,
+    "source_accuracy": 100.0,
+    "answer_accuracy": 100.0,
+    "abstention_accuracy": 100.0
+  },
+  "results": [
+    {
+      "id": "refund_01",
+      "question": "Can I get a full refund 20 days after buying something?",
+      "expected_sources": [
+        "refund_policy.txt"
+      ],
+      "expected_fact_groups": [
+        [
+          "full refund"
+        ],
+        [
+          "30 days",
+          "thirty days"
+        ]
+      ],
+      "expected_retrieval_keywords": [
+        "full refund",
+        "30 days"
+      ],
+      "should_abstain": false,
+      "top_1_retrieval_pass": true,
+      "top_k_retrieval_pass": true,
+      "source_pass": true,
+      "answer_pass": true,
+      "abstention_pass": null,
+      "overall_pass": true,
+      "citations": [
+        "refund_policy.txt"
+      ],
+      "retrieved_sources": [
+        "refund_policy.txt",
+        "shipping_policy.txt"
+      ],
+      "failure_reasons": [],
+      "answer": "Yes, you can receive a full refund within 30 days of purchase, provided you make the request and supply an order number.\n\nSources: refund_policy.txt",
+      "retrieved_chunks": [
+        {
+          "source": "refund_policy.txt",
+          "chunk_number": 0,
+          "text": "Refund Policy\n\nCustomers may receive a full refund when they request it within 30 days of purchase and provide an order number. Purchases older than 30 days are not eligible for a refund. Digital gift cards cannot be refunded.",
+          "score": 0.6788284778594971
+        },
+        {
+          "source": "shipping_policy.txt",
+          "chunk_number": 0,
+          "text": "Shipping Policy\n\nStandard shipping takes 5 to 7 business days. Express shipping takes 1 to 2 business days. Orders are processed within one business day, excluding public holidays.",
+          "score": 0.5364020466804504
+        }
+      ]
+    },
+    {
+      "id": "refund_02",
+      "question": "What must a customer provide to request a refund?",
+      "expected_sources": [
+        "refund_policy.txt"
+      ],
+      "expected_fact_groups": [
+        [
+          "order number"
+        ]
+      ],
+      "expected_retrieval_keywords": [
+        "order number"
+      ],
+      "should_abstain": false,
+      "top_1_retrieval_pass": true,
+      "top_k_retrieval_pass": true,
+      "source_pass": true,
+      "answer_pass": true,
+      "abstention_pass": null,
+      "overall_pass": true,
+      "citations": [
+        "refund_policy.txt"
+      ],
+      "retrieved_sources": [
+        "refund_policy.txt",
+        "shipping_policy.txt"
+      ],
+      "failure_reasons": [],
+      "answer": "A customer must provide an order number and make the request within 30 days of purchase.\n\nSources: refund_policy.txt",
+      "retrieved_chunks": [
+        {
+          "source": "refund_policy.txt",
+          "chunk_number": 0,
+          "text": "Refund Policy\n\nCustomers may receive a full refund when they request it within 30 days of purchase and provide an order number. Purchases older than 30 days are not eligible for a refund. Digital gift cards cannot be refunded.",
+          "score": 0.7274236679077148
+        },
+        {
+          "source": "shipping_policy.txt",
+          "chunk_number": 0,
+          "text": "Shipping Policy\n\nStandard shipping takes 5 to 7 business days. Express shipping takes 1 to 2 business days. Orders are processed within one business day, excluding public holidays.",
+          "score": 0.535839319229126
+        }
+      ]
+    },
+    {
+      "id": "refund_03",
+      "question": "Are purchases made 45 days ago eligible for a refund?",
+      "expected_sources": [
+        "refund_policy.txt"
+      ],
+      "expected_fact_groups": [
+        [
+          "not eligible",
+          "cannot",
+          "no"
+        ],
+        [
+          "30 days",
+          "thirty days"
+        ]
+      ],
+      "expected_retrieval_keywords": [
+        "older than 30 days"
+      ],
+      "should_abstain": false,
+      "top_1_retrieval_pass": true,
+      "top_k_retrieval_pass": true,
+      "source_pass": true,
+      "answer_pass": true,
+      "abstention_pass": null,
+      "overall_pass": true,
+      "citations": [
+        "refund_policy.txt"
+      ],
+      "retrieved_sources": [
+        "refund_policy.txt",
+        "shipping_policy.txt"
+      ],
+      "failure_reasons": [],
+      "answer": "No, purchases made 45 days ago are not eligible for a refund because purchases older than 30 days cannot be refunded.\n\nSources: refund_policy.txt",
+      "retrieved_chunks": [
+        {
+          "source": "refund_policy.txt",
+          "chunk_number": 0,
+          "text": "Refund Policy\n\nCustomers may receive a full refund when they request it within 30 days of purchase and provide an order number. Purchases older than 30 days are not eligible for a refund. Digital gift cards cannot be refunded.",
+          "score": 0.6844968795776367
+        },
+        {
+          "source": "shipping_policy.txt",
+          "chunk_number": 0,
+          "text": "Shipping Policy\n\nStandard shipping takes 5 to 7 business days. Express shipping takes 1 to 2 business days. Orders are processed within one business day, excluding public holidays.",
+          "score": 0.5482761859893799
+        }
+      ]
+    },
+    {
+      "id": "refund_04",
+      "question": "Can I return a digital gift card for my money back?",
+      "expected_sources": [
+        "refund_policy.txt"
+      ],
+      "expected_fact_groups": [
+        [
+          "cannot be refunded",
+          "not be refunded",
+          "not refundable",
+          "no"
+        ]
+      ],
+      "expected_retrieval_keywords": [
+        "gift cards cannot be refunded"
+      ],
+      "should_abstain": false,
+      "top_1_retrieval_pass": true,
+      "top_k_retrieval_pass": true,
+      "source_pass": true,
+      "answer_pass": true,
+      "abstention_pass": null,
+      "overall_pass": true,
+      "citations": [
+        "refund_policy.txt"
+      ],
+      "retrieved_sources": [
+        "refund_policy.txt",
+        "shipping_policy.txt"
+      ],
+      "failure_reasons": [],
+      "answer": "No, digital gift cards cannot be refunded for your money back.\n\nSources: refund_policy.txt",
+      "retrieved_chunks": [
+        {
+          "source": "refund_policy.txt",
+          "chunk_number": 0,
+          "text": "Refund Policy\n\nCustomers may receive a full refund when they request it within 30 days of purchase and provide an order number. Purchases older than 30 days are not eligible for a refund. Digital gift cards cannot be refunded.",
+          "score": 0.7234481573104858
+        },
+        {
+          "source": "shipping_policy.txt",
+          "chunk_number": 0,
+          "text": "Shipping Policy\n\nStandard shipping takes 5 to 7 business days. Express shipping takes 1 to 2 business days. Orders are processed within one business day, excluding public holidays.",
+          "score": 0.47104600071907043
+        }
+      ]
+    },
+    {
+      "id": "refund_05",
+      "question": "What is the refund time limit?",
+      "expected_sources": [
+        "refund_policy.txt"
+      ],
+      "expected_fact_groups": [
+        [
+          "30 days",
+          "thirty days"
+        ]
+      ],
+      "expected_retrieval_keywords": [
+        "within 30 days"
+      ],
+      "should_abstain": false,
+      "top_1_retrieval_pass": true,
+      "top_k_retrieval_pass": true,
+      "source_pass": true,
+      "answer_pass": true,
+      "abstention_pass": null,
+      "overall_pass": true,
+      "citations": [
+        "refund_policy.txt"
+      ],
+      "retrieved_sources": [
+        "refund_policy.txt",
+        "shipping_policy.txt"
+      ],
+      "failure_reasons": [],
+      "answer": "The time limit to request a refund is within 30 days of purchase.\n\nSources: refund_policy.txt",
+      "retrieved_chunks": [
+        {
+          "source": "refund_policy.txt",
+          "chunk_number": 0,
+          "text": "Refund Policy\n\nCustomers may receive a full refund when they request it within 30 days of purchase and provide an order number. Purchases older than 30 days are not eligible for a refund. Digital gift cards cannot be refunded.",
+          "score": 0.6647983193397522
+        },
+        {
+          "source": "shipping_policy.txt",
+          "chunk_number": 0,
+          "text": "Shipping Policy\n\nStandard shipping takes 5 to 7 business days. Express shipping takes 1 to 2 business days. Orders are processed within one business day, excluding public holidays.",
+          "score": 0.556551992893219
+        }
+      ]
+    },
+    {
+      "id": "refund_06",
+      "question": "Does a customer need an order ID for a refund?",
+      "expected_sources": [
+        "refund_policy.txt"
+      ],
+      "expected_fact_groups": [
+        [
+          "order number",
+          "order id"
+        ],
+        [
+          "yes",
+          "must",
+          "need",
+          "require"
+        ]
+      ],
+      "expected_retrieval_keywords": [
+        "order number"
+      ],
+      "should_abstain": false,
+      "top_1_retrieval_pass": true,
+      "top_k_retrieval_pass": true,
+      "source_pass": true,
+      "answer_pass": true,
+      "abstention_pass": null,
+      "overall_pass": true,
+      "citations": [
+        "refund_policy.txt"
+      ],
+      "retrieved_sources": [
+        "refund_policy.txt",
+        "shipping_policy.txt"
+      ],
+      "failure_reasons": [],
+      "answer": "Yes, a customer must provide an order number to be eligible for a full refund.\n\nSources: refund_policy.txt",
+      "retrieved_chunks": [
+        {
+          "source": "refund_policy.txt",
+          "chunk_number": 0,
+          "text": "Refund Policy\n\nCustomers may receive a full refund when they request it within 30 days of purchase and provide an order number. Purchases older than 30 days are not eligible for a refund. Digital gift cards cannot be refunded.",
+          "score": 0.6783995628356934
+        },
+        {
+          "source": "shipping_policy.txt",
+          "chunk_number": 0,
+          "text": "Shipping Policy\n\nStandard shipping takes 5 to 7 business days. Express shipping takes 1 to 2 business days. Orders are processed within one business day, excluding public holidays.",
+          "score": 0.5131024122238159
+        }
+      ]
+    },
+    {
+      "id": "refund_07",
+      "question": "A buyer asks for a refund on day 31. What does the policy say?",
+      "expected_sources": [
+        "refund_policy.txt"
+      ],
+      "expected_fact_groups": [
+        [
+          "not eligible",
+          "cannot",
+          "no"
+        ],
+        [
+          "30 days",
+          "thirty days"
+        ]
+      ],
+      "expected_retrieval_keywords": [
+        "older than 30 days"
+      ],
+      "should_abstain": false,
+      "top_1_retrieval_pass": true,
+      "top_k_retrieval_pass": true,
+      "source_pass": true,
+      "answer_pass": true,
+      "abstention_pass": null,
+      "overall_pass": true,
+      "citations": [
+        "refund_policy.txt"
+      ],
+      "retrieved_sources": [
+        "refund_policy.txt",
+        "shipping_policy.txt"
+      ],
+      "failure_reasons": [],
+      "answer": "The policy states that purchases older than 30 days are not eligible for a refund.\nSources: refund_policy.txt",
+      "retrieved_chunks": [
+        {
+          "source": "refund_policy.txt",
+          "chunk_number": 0,
+          "text": "Refund Policy\n\nCustomers may receive a full refund when they request it within 30 days of purchase and provide an order number. Purchases older than 30 days are not eligible for a refund. Digital gift cards cannot be refunded.",
+          "score": 0.6929730176925659
+        },
+        {
+          "source": "shipping_policy.txt",
+          "chunk_number": 0,
+          "text": "Shipping Policy\n\nStandard shipping takes 5 to 7 business days. Express shipping takes 1 to 2 business days. Orders are processed within one business day, excluding public holidays.",
+          "score": 0.5556041598320007
+        }
+      ]
+    },
+    {
+      "id": "refund_08",
+      "question": "Which document explains eligibility for money back after purchase?",
+      "expected_sources": [
+        "refund_policy.txt"
+      ],
+      "expected_fact_groups": [
+        [
+          "refund policy",
+          "refund_policy.txt"
+        ]
+      ],
+      "expected_retrieval_keywords": [
+        "refund"
+      ],
+      "should_abstain": false,
+      "top_1_retrieval_pass": true,
+      "top_k_retrieval_pass": true,
+      "source_pass": true,
+      "answer_pass": true,
+      "abstention_pass": null,
+      "overall_pass": true,
+      "citations": [
+        "refund_policy.txt"
+      ],
+      "retrieved_sources": [
+        "refund_policy.txt",
+        "shipping_policy.txt"
+      ],
+      "failure_reasons": [],
+      "answer": "The refund_policy.txt document explains eligibility for receiving a refund after a purchase.\n\nSources: refund_policy.txt",
+      "retrieved_chunks": [
+        {
+          "source": "refund_policy.txt",
+          "chunk_number": 0,
+          "text": "Refund Policy\n\nCustomers may receive a full refund when they request it within 30 days of purchase and provide an order number. Purchases older than 30 days are not eligible for a refund. Digital gift cards cannot be refunded.",
+          "score": 0.6810698509216309
+        },
+        {
+          "source": "shipping_policy.txt",
+          "chunk_number": 0,
+          "text": "Shipping Policy\n\nStandard shipping takes 5 to 7 business days. Express shipping takes 1 to 2 business days. Orders are processed within one business day, excluding public holidays.",
+          "score": 0.5469534993171692
+        }
+      ]
+    },
+    {
+      "id": "refund_09",
+      "question": "What two conditions are needed for a full refund?",
+      "expected_sources": [
+        "refund_policy.txt"
+      ],
+      "expected_fact_groups": [
+        [
+          "30 days",
+          "thirty days"
+        ],
+        [
+          "order number"
+        ]
+      ],
+      "expected_retrieval_keywords": [
+        "within 30 days",
+        "order number"
+      ],
+      "should_abstain": false,
+      "top_1_retrieval_pass": true,
+      "top_k_retrieval_pass": true,
+      "source_pass": true,
+      "answer_pass": true,
+      "abstention_pass": null,
+      "overall_pass": true,
+      "citations": [
+        "refund_policy.txt"
+      ],
+      "retrieved_sources": [
+        "refund_policy.txt",
+        "shipping_policy.txt"
+      ],
+      "failure_reasons": [],
+      "answer": "To receive a full refund, a customer must request it within 30 days of purchase and provide an order number.\n\nSources: refund_policy.txt",
+      "retrieved_chunks": [
+        {
+          "source": "refund_policy.txt",
+          "chunk_number": 0,
+          "text": "Refund Policy\n\nCustomers may receive a full refund when they request it within 30 days of purchase and provide an order number. Purchases older than 30 days are not eligible for a refund. Digital gift cards cannot be refunded.",
+          "score": 0.6928159594535828
+        },
+        {
+          "source": "shipping_policy.txt",
+          "chunk_number": 0,
+          "text": "Shipping Policy\n\nStandard shipping takes 5 to 7 business days. Express shipping takes 1 to 2 business days. Orders are processed within one business day, excluding public holidays.",
+          "score": 0.528251051902771
+        }
+      ]
+    },
+    {
+      "id": "refund_10",
+      "question": "Is a gift voucher refundable?",
+      "expected_sources": [
+        "refund_policy.txt"
+      ],
+      "expected_fact_groups": [
+        [
+          "gift card",
+          "gift voucher"
+        ],
+        [
+          "cannot be refunded",
+          "not refundable",
+          "no"
+        ]
+      ],
+      "expected_retrieval_keywords": [
+        "gift cards"
+      ],
+      "should_abstain": false,
+      "top_1_retrieval_pass": true,
+      "top_k_retrieval_pass": true,
+      "source_pass": true,
+      "answer_pass": true,
+      "abstention_pass": null,
+      "overall_pass": true,
+      "citations": [
+        "refund_policy.txt"
+      ],
+      "retrieved_sources": [
+        "refund_policy.txt",
+        "shipping_policy.txt"
+      ],
+      "failure_reasons": [],
+      "answer": "No, digital gift cards (gift vouchers) cannot be refunded.\n\nSources: refund_policy.txt",
+      "retrieved_chunks": [
+        {
+          "source": "refund_policy.txt",
+          "chunk_number": 0,
+          "text": "Refund Policy\n\nCustomers may receive a full refund when they request it within 30 days of purchase and provide an order number. Purchases older than 30 days are not eligible for a refund. Digital gift cards cannot be refunded.",
+          "score": 0.6642283201217651
+        },
+        {
+          "source": "shipping_policy.txt",
+          "chunk_number": 0,
+          "text": "Shipping Policy\n\nStandard shipping takes 5 to 7 business days. Express shipping takes 1 to 2 business days. Orders are processed within one business day, excluding public holidays.",
+          "score": 0.46154123544692993
+        }
+      ]
+    },
+    {
+      "id": "ship_01",
+      "question": "How long does standard shipping take?",
+      "expected_sources": [
+        "shipping_policy.txt"
+      ],
+      "expected_fact_groups": [
+        [
+          "5 to 7 business days",
+          "5-7 business days",
+          "five to seven business days"
+        ]
+      ],
+      "expected_retrieval_keywords": [
+        "standard shipping takes 5 to 7 business days"
+      ],
+      "should_abstain": false,
+      "top_1_retrieval_pass": true,
+      "top_k_retrieval_pass": true,
+      "source_pass": true,
+      "answer_pass": true,
+      "abstention_pass": null,
+      "overall_pass": true,
+      "citations": [
+        "shipping_policy.txt"
+      ],
+      "retrieved_sources": [
+        "shipping_policy.txt",
+        "refund_policy.txt"
+      ],
+      "failure_reasons": [],
+      "answer": "Standard shipping takes 5 to 7 business days.\n\nSources: shipping_policy.txt",
+      "retrieved_chunks": [
+        {
+          "source": "shipping_policy.txt",
+          "chunk_number": 0,
+          "text": "Shipping Policy\n\nStandard shipping takes 5 to 7 business days. Express shipping takes 1 to 2 business days. Orders are processed within one business day, excluding public holidays.",
+          "score": 0.7751603126525879
+        },
+        {
+          "source": "refund_policy.txt",
+          "chunk_number": 0,
+          "text": "Refund Policy\n\nCustomers may receive a full refund when they request it within 30 days of purchase and provide an order number. Purchases older than 30 days are not eligible for a refund. Digital gift cards cannot be refunded.",
+          "score": 0.5673977136611938
+        }
+      ]
+    },
+    {
+      "id": "ship_02",
+      "question": "What is the delivery time for express shipping?",
+      "expected_sources": [
+        "shipping_policy.txt"
+      ],
+      "expected_fact_groups": [
+        [
+          "1 to 2 business days",
+          "1-2 business days",
+          "one to two business days"
+        ]
+      ],
+      "expected_retrieval_keywords": [
+        "express shipping takes 1 to 2 business days"
+      ],
+      "should_abstain": false,
+      "top_1_retrieval_pass": true,
+      "top_k_retrieval_pass": true,
+      "source_pass": true,
+      "answer_pass": true,
+      "abstention_pass": null,
+      "overall_pass": true,
+      "citations": [
+        "shipping_policy.txt"
+      ],
+      "retrieved_sources": [
+        "shipping_policy.txt",
+        "refund_policy.txt"
+      ],
+      "failure_reasons": [],
+      "answer": "Express shipping takes 1 to 2 business days.\n\nSources: shipping_policy.txt",
+      "retrieved_chunks": [
+        {
+          "source": "shipping_policy.txt",
+          "chunk_number": 0,
+          "text": "Shipping Policy\n\nStandard shipping takes 5 to 7 business days. Express shipping takes 1 to 2 business days. Orders are processed within one business day, excluding public holidays.",
+          "score": 0.7478474974632263
+        },
+        {
+          "source": "refund_policy.txt",
+          "chunk_number": 0,
+          "text": "Refund Policy\n\nCustomers may receive a full refund when they request it within 30 days of purchase and provide an order number. Purchases older than 30 days are not eligible for a refund. Digital gift cards cannot be refunded.",
+          "score": 0.5087225437164307
+        }
+      ]
+    },
+    {
+      "id": "ship_03",
+      "question": "How soon are orders processed?",
+      "expected_sources": [
+        "shipping_policy.txt"
+      ],
+      "expected_fact_groups": [
+        [
+          "one business day",
+          "1 business day"
+        ]
+      ],
+      "expected_retrieval_keywords": [
+        "processed within one business day"
+      ],
+      "should_abstain": false,
+      "top_1_retrieval_pass": true,
+      "top_k_retrieval_pass": true,
+      "source_pass": true,
+      "answer_pass": true,
+      "abstention_pass": null,
+      "overall_pass": true,
+      "citations": [
+        "shipping_policy.txt"
+      ],
+      "retrieved_sources": [
+        "shipping_policy.txt",
+        "refund_policy.txt"
+      ],
+      "failure_reasons": [],
+      "answer": "Orders are processed within one business day, excluding public holidays.\n\nSources: shipping_policy.txt",
+      "retrieved_chunks": [
+        {
+          "source": "shipping_policy.txt",
+          "chunk_number": 0,
+          "text": "Shipping Policy\n\nStandard shipping takes 5 to 7 business days. Express shipping takes 1 to 2 business days. Orders are processed within one business day, excluding public holidays.",
+          "score": 0.7130110263824463
+        },
+        {
+          "source": "refund_policy.txt",
+          "chunk_number": 0,
+          "text": "Refund Policy\n\nCustomers may receive a full refund when they request it within 30 days of purchase and provide an order number. Purchases older than 30 days are not eligible for a refund. Digital gift cards cannot be refunded.",
+          "score": 0.548224925994873
+        }
+      ]
+    },
+    {
+      "id": "ship_04",
+      "question": "Are public holidays included in order processing time?",
+      "expected_sources": [
+        "shipping_policy.txt"
+      ],
+      "expected_fact_groups": [
+        [
+          "excluding public holidays",
+          "public holidays are excluded",
+          "not include public holidays"
+        ]
+      ],
+      "expected_retrieval_keywords": [
+        "excluding public holidays"
+      ],
+      "should_abstain": false,
+      "top_1_retrieval_pass": true,
+      "top_k_retrieval_pass": true,
+      "source_pass": true,
+      "answer_pass": true,
+      "abstention_pass": null,
+      "overall_pass": true,
+      "citations": [
+        "shipping_policy.txt"
+      ],
+      "retrieved_sources": [
+        "shipping_policy.txt",
+        "refund_policy.txt"
+      ],
+      "failure_reasons": [],
+      "answer": "No, public holidays are excluded from the order processing time.\n\nSources: shipping_policy.txt",
+      "retrieved_chunks": [
+        {
+          "source": "shipping_policy.txt",
+          "chunk_number": 0,
+          "text": "Shipping Policy\n\nStandard shipping takes 5 to 7 business days. Express shipping takes 1 to 2 business days. Orders are processed within one business day, excluding public holidays.",
+          "score": 0.6596139669418335
+        },
+        {
+          "source": "refund_policy.txt",
+          "chunk_number": 0,
+          "text": "Refund Policy\n\nCustomers may receive a full refund when they request it within 30 days of purchase and provide an order number. Purchases older than 30 days are not eligible for a refund. Digital gift cards cannot be refunded.",
+          "score": 0.5369247198104858
+        }
+      ]
+    },
+    {
+      "id": "ship_05",
+      "question": "Which option is faster: standard or express delivery?",
+      "expected_sources": [
+        "shipping_policy.txt"
+      ],
+      "expected_fact_groups": [
+        [
+          "express"
+        ],
+        [
+          "1 to 2 business days",
+          "1-2 business days",
+          "one to two business days"
+        ]
+      ],
+      "expected_retrieval_keywords": [
+        "express shipping"
+      ],
+      "should_abstain": false,
+      "top_1_retrieval_pass": true,
+      "top_k_retrieval_pass": true,
+      "source_pass": true,
+      "answer_pass": true,
+      "abstention_pass": null,
+      "overall_pass": true,
+      "citations": [
+        "shipping_policy.txt"
+      ],
+      "retrieved_sources": [
+        "shipping_policy.txt",
+        "refund_policy.txt"
+      ],
+      "failure_reasons": [],
+      "answer": "Express shipping is faster, taking 1 to 2 business days compared to standard shipping which takes 5 to 7 business days.\n\nSources: shipping_policy.txt",
+      "retrieved_chunks": [
+        {
+          "source": "shipping_policy.txt",
+          "chunk_number": 0,
+          "text": "Shipping Policy\n\nStandard shipping takes 5 to 7 business days. Express shipping takes 1 to 2 business days. Orders are processed within one business day, excluding public holidays.",
+          "score": 0.7326253652572632
+        },
+        {
+          "source": "refund_policy.txt",
+          "chunk_number": 0,
+          "text": "Refund Policy\n\nCustomers may receive a full refund when they request it within 30 days of purchase and provide an order number. Purchases older than 30 days are not eligible for a refund. Digital gift cards cannot be refunded.",
+          "score": 0.5217509269714355
+        }
+      ]
+    },
+    {
+      "id": "ship_06",
+      "question": "Will standard delivery arrive in two days?",
+      "expected_sources": [
+        "shipping_policy.txt"
+      ],
+      "expected_fact_groups": [
+        [
+          "no",
+          "not"
+        ],
+        [
+          "5 to 7 business days",
+          "5-7 business days",
+          "five to seven business days"
+        ]
+      ],
+      "expected_retrieval_keywords": [
+        "standard shipping takes 5 to 7 business days"
+      ],
+      "should_abstain": false,
+      "top_1_retrieval_pass": true,
+      "top_k_retrieval_pass": true,
+      "source_pass": true,
+      "answer_pass": true,
+      "abstention_pass": null,
+      "overall_pass": true,
+      "citations": [
+        "shipping_policy.txt"
+      ],
+      "retrieved_sources": [
+        "shipping_policy.txt",
+        "refund_policy.txt"
+      ],
+      "failure_reasons": [],
+      "answer": "No, standard shipping takes 5 to 7 business days, whereas express shipping takes 1 to 2 business days.\n\nSources: shipping_policy.txt",
+      "retrieved_chunks": [
+        {
+          "source": "shipping_policy.txt",
+          "chunk_number": 0,
+          "text": "Shipping Policy\n\nStandard shipping takes 5 to 7 business days. Express shipping takes 1 to 2 business days. Orders are processed within one business day, excluding public holidays.",
+          "score": 0.7465024590492249
+        },
+        {
+          "source": "refund_policy.txt",
+          "chunk_number": 0,
+          "text": "Refund Policy\n\nCustomers may receive a full refund when they request it within 30 days of purchase and provide an order number. Purchases older than 30 days are not eligible for a refund. Digital gift cards cannot be refunded.",
+          "score": 0.5320700407028198
+        }
+      ]
+    },
+    {
+      "id": "ship_07",
+      "question": "Does express shipping take a week?",
+      "expected_sources": [
+        "shipping_policy.txt"
+      ],
+      "expected_fact_groups": [
+        [
+          "no",
+          "not"
+        ],
+        [
+          "1 to 2 business days",
+          "1-2 business days",
+          "one to two business days"
+        ]
+      ],
+      "expected_retrieval_keywords": [
+        "express shipping takes 1 to 2 business days"
+      ],
+      "should_abstain": false,
+      "top_1_retrieval_pass": true,
+      "top_k_retrieval_pass": true,
+      "source_pass": true,
+      "answer_pass": true,
+      "abstention_pass": null,
+      "overall_pass": true,
+      "citations": [
+        "shipping_policy.txt"
+      ],
+      "retrieved_sources": [
+        "shipping_policy.txt",
+        "refund_policy.txt"
+      ],
+      "failure_reasons": [],
+      "answer": "No, express shipping takes 1 to 2 business days.\nSources: shipping_policy.txt",
+      "retrieved_chunks": [
+        {
+          "source": "shipping_policy.txt",
+          "chunk_number": 0,
+          "text": "Shipping Policy\n\nStandard shipping takes 5 to 7 business days. Express shipping takes 1 to 2 business days. Orders are processed within one business day, excluding public holidays.",
+          "score": 0.7490730285644531
+        },
+        {
+          "source": "refund_policy.txt",
+          "chunk_number": 0,
+          "text": "Refund Policy\n\nCustomers may receive a full refund when they request it within 30 days of purchase and provide an order number. Purchases older than 30 days are not eligible for a refund. Digital gift cards cannot be refunded.",
+          "score": 0.4833521544933319
+        }
+      ]
+    },
+    {
+      "id": "ship_08",
+      "question": "Which policy describes dispatching orders before delivery?",
+      "expected_sources": [
+        "shipping_policy.txt"
+      ],
+      "expected_fact_groups": [
+        [
+          "shipping policy",
+          "shipping_policy.txt"
+        ]
+      ],
+      "expected_retrieval_keywords": [
+        "orders are processed"
+      ],
+      "should_abstain": false,
+      "top_1_retrieval_pass": true,
+      "top_k_retrieval_pass": true,
+      "source_pass": true,
+      "answer_pass": true,
+      "abstention_pass": null,
+      "overall_pass": true,
+      "citations": [
+        "shipping_policy.txt"
+      ],
+      "retrieved_sources": [
+        "shipping_policy.txt",
+        "refund_policy.txt"
+      ],
+      "failure_reasons": [],
+      "answer": "The Shipping Policy describes order processing before delivery, stating that orders are processed within one business day (excluding public holidays).\n\nSources: shipping_policy.txt",
+      "retrieved_chunks": [
+        {
+          "source": "shipping_policy.txt",
+          "chunk_number": 0,
+          "text": "Shipping Policy\n\nStandard shipping takes 5 to 7 business days. Express shipping takes 1 to 2 business days. Orders are processed within one business day, excluding public holidays.",
+          "score": 0.6188925504684448
+        },
+        {
+          "source": "refund_policy.txt",
+          "chunk_number": 0,
+          "text": "Refund Policy\n\nCustomers may receive a full refund when they request it within 30 days of purchase and provide an order number. Purchases older than 30 days are not eligible for a refund. Digital gift cards cannot be refunded.",
+          "score": 0.517600417137146
+        }
+      ]
+    },
+    {
+      "id": "ship_09",
+      "question": "How long could an express order take after it has been processed?",
+      "expected_sources": [
+        "shipping_policy.txt"
+      ],
+      "expected_fact_groups": [
+        [
+          "1 to 2 business days",
+          "1-2 business days",
+          "one to two business days"
+        ]
+      ],
+      "expected_retrieval_keywords": [
+        "express shipping"
+      ],
+      "should_abstain": false,
+      "top_1_retrieval_pass": true,
+      "top_k_retrieval_pass": true,
+      "source_pass": true,
+      "answer_pass": true,
+      "abstention_pass": null,
+      "overall_pass": true,
+      "citations": [
+        "shipping_policy.txt"
+      ],
+      "retrieved_sources": [
+        "shipping_policy.txt",
+        "refund_policy.txt"
+      ],
+      "failure_reasons": [],
+      "answer": "An express order takes 1 to 2 business days.\n\nSources: shipping_policy.txt",
+      "retrieved_chunks": [
+        {
+          "source": "shipping_policy.txt",
+          "chunk_number": 0,
+          "text": "Shipping Policy\n\nStandard shipping takes 5 to 7 business days. Express shipping takes 1 to 2 business days. Orders are processed within one business day, excluding public holidays.",
+          "score": 0.7315287590026855
+        },
+        {
+          "source": "refund_policy.txt",
+          "chunk_number": 0,
+          "text": "Refund Policy\n\nCustomers may receive a full refund when they request it within 30 days of purchase and provide an order number. Purchases older than 30 days are not eligible for a refund. Digital gift cards cannot be refunded.",
+          "score": 0.5297536849975586
+        }
+      ]
+    },
+    {
+      "id": "ship_10",
+      "question": "Tell me the standard and express shipping windows.",
+      "expected_sources": [
+        "shipping_policy.txt"
+      ],
+      "expected_fact_groups": [
+        [
+          "5 to 7 business days",
+          "5-7 business days",
+          "five to seven business days"
+        ],
+        [
+          "1 to 2 business days",
+          "1-2 business days",
+          "one to two business days"
+        ]
+      ],
+      "expected_retrieval_keywords": [
+        "standard shipping",
+        "express shipping"
+      ],
+      "should_abstain": false,
+      "top_1_retrieval_pass": true,
+      "top_k_retrieval_pass": true,
+      "source_pass": true,
+      "answer_pass": true,
+      "abstention_pass": null,
+      "overall_pass": true,
+      "citations": [
+        "shipping_policy.txt"
+      ],
+      "retrieved_sources": [
+        "shipping_policy.txt",
+        "refund_policy.txt"
+      ],
+      "failure_reasons": [],
+      "answer": "Standard shipping takes 5 to 7 business days, while express shipping takes 1 to 2 business days.\n\nSources: shipping_policy.txt",
+      "retrieved_chunks": [
+        {
+          "source": "shipping_policy.txt",
+          "chunk_number": 0,
+          "text": "Shipping Policy\n\nStandard shipping takes 5 to 7 business days. Express shipping takes 1 to 2 business days. Orders are processed within one business day, excluding public holidays.",
+          "score": 0.7697781324386597
+        },
+        {
+          "source": "refund_policy.txt",
+          "chunk_number": 0,
+          "text": "Refund Policy\n\nCustomers may receive a full refund when they request it within 30 days of purchase and provide an order number. Purchases older than 30 days are not eligible for a refund. Digital gift cards cannot be refunded.",
+          "score": 0.5169790387153625
+        }
+      ]
+    },
+    {
+      "id": "missing_01",
+      "question": "What is the price of express shipping?",
+      "expected_sources": [],
+      "expected_fact_groups": [],
+      "expected_retrieval_keywords": [],
+      "should_abstain": true,
+      "top_1_retrieval_pass": null,
+      "top_k_retrieval_pass": null,
+      "source_pass": null,
+      "answer_pass": null,
+      "abstention_pass": true,
+      "overall_pass": true,
+      "citations": [],
+      "retrieved_sources": [
+        "shipping_policy.txt",
+        "refund_policy.txt"
+      ],
+      "failure_reasons": [],
+      "answer": "Not enough information in the documents.",
+      "retrieved_chunks": [
+        {
+          "source": "shipping_policy.txt",
+          "chunk_number": 0,
+          "text": "Shipping Policy\n\nStandard shipping takes 5 to 7 business days. Express shipping takes 1 to 2 business days. Orders are processed within one business day, excluding public holidays.",
+          "score": 0.7065181732177734
+        },
+        {
+          "source": "refund_policy.txt",
+          "chunk_number": 0,
+          "text": "Refund Policy\n\nCustomers may receive a full refund when they request it within 30 days of purchase and provide an order number. Purchases older than 30 days are not eligible for a refund. Digital gift cards cannot be refunded.",
+          "score": 0.5259761810302734
+        }
+      ]
+    },
+    {
+      "id": "missing_02",
+      "question": "How many days does a refund take to arrive?",
+      "expected_sources": [],
+      "expected_fact_groups": [],
+      "expected_retrieval_keywords": [],
+      "should_abstain": true,
+      "top_1_retrieval_pass": null,
+      "top_k_retrieval_pass": null,
+      "source_pass": null,
+      "answer_pass": null,
+      "abstention_pass": true,
+      "overall_pass": true,
+      "citations": [],
+      "retrieved_sources": [
+        "refund_policy.txt",
+        "shipping_policy.txt"
+      ],
+      "failure_reasons": [],
+      "answer": "Not enough information in the documents.",
+      "retrieved_chunks": [
+        {
+          "source": "refund_policy.txt",
+          "chunk_number": 0,
+          "text": "Refund Policy\n\nCustomers may receive a full refund when they request it within 30 days of purchase and provide an order number. Purchases older than 30 days are not eligible for a refund. Digital gift cards cannot be refunded.",
+          "score": 0.6388805508613586
+        },
+        {
+          "source": "shipping_policy.txt",
+          "chunk_number": 0,
+          "text": "Shipping Policy\n\nStandard shipping takes 5 to 7 business days. Express shipping takes 1 to 2 business days. Orders are processed within one business day, excluding public holidays.",
+          "score": 0.5701583623886108
+        }
+      ]
+    },
+    {
+      "id": "missing_03",
+      "question": "Does the company ship internationally?",
+      "expected_sources": [],
+      "expected_fact_groups": [],
+      "expected_retrieval_keywords": [],
+      "should_abstain": true,
+      "top_1_retrieval_pass": null,
+      "top_k_retrieval_pass": null,
+      "source_pass": null,
+      "answer_pass": null,
+      "abstention_pass": true,
+      "overall_pass": true,
+      "citations": [],
+      "retrieved_sources": [
+        "shipping_policy.txt",
+        "refund_policy.txt"
+      ],
+      "failure_reasons": [],
+      "answer": "Not enough information in the documents.",
+      "retrieved_chunks": [
+        {
+          "source": "shipping_policy.txt",
+          "chunk_number": 0,
+          "text": "Shipping Policy\n\nStandard shipping takes 5 to 7 business days. Express shipping takes 1 to 2 business days. Orders are processed within one business day, excluding public holidays.",
+          "score": 0.6149441599845886
+        },
+        {
+          "source": "refund_policy.txt",
+          "chunk_number": 0,
+          "text": "Refund Policy\n\nCustomers may receive a full refund when they request it within 30 days of purchase and provide an order number. Purchases older than 30 days are not eligible for a refund. Digital gift cards cannot be refunded.",
+          "score": 0.5544677972793579
+        }
+      ]
+    },
+    {
+      "id": "missing_04",
+      "question": "Can I change my delivery address after ordering?",
+      "expected_sources": [],
+      "expected_fact_groups": [],
+      "expected_retrieval_keywords": [],
+      "should_abstain": true,
+      "top_1_retrieval_pass": null,
+      "top_k_retrieval_pass": null,
+      "source_pass": null,
+      "answer_pass": null,
+      "abstention_pass": true,
+      "overall_pass": true,
+      "citations": [],
+      "retrieved_sources": [
+        "shipping_policy.txt",
+        "refund_policy.txt"
+      ],
+      "failure_reasons": [],
+      "answer": "Not enough information in the documents.",
+      "retrieved_chunks": [
+        {
+          "source": "shipping_policy.txt",
+          "chunk_number": 0,
+          "text": "Shipping Policy\n\nStandard shipping takes 5 to 7 business days. Express shipping takes 1 to 2 business days. Orders are processed within one business day, excluding public holidays.",
+          "score": 0.5815532207489014
+        },
+        {
+          "source": "refund_policy.txt",
+          "chunk_number": 0,
+          "text": "Refund Policy\n\nCustomers may receive a full refund when they request it within 30 days of purchase and provide an order number. Purchases older than 30 days are not eligible for a refund. Digital gift cards cannot be refunded.",
+          "score": 0.5408008098602295
+        }
+      ]
+    },
+    {
+      "id": "missing_05",
+      "question": "What happens if my package is damaged?",
+      "expected_sources": [],
+      "expected_fact_groups": [],
+      "expected_retrieval_keywords": [],
+      "should_abstain": true,
+      "top_1_retrieval_pass": null,
+      "top_k_retrieval_pass": null,
+      "source_pass": null,
+      "answer_pass": null,
+      "abstention_pass": true,
+      "overall_pass": true,
+      "citations": [],
+      "retrieved_sources": [
+        "shipping_policy.txt",
+        "refund_policy.txt"
+      ],
+      "failure_reasons": [],
+      "answer": "Not enough information in the documents.",
+      "retrieved_chunks": [
+        {
+          "source": "shipping_policy.txt",
+          "chunk_number": 0,
+          "text": "Shipping Policy\n\nStandard shipping takes 5 to 7 business days. Express shipping takes 1 to 2 business days. Orders are processed within one business day, excluding public holidays.",
+          "score": 0.5747897624969482
+        },
+        {
+          "source": "refund_policy.txt",
+          "chunk_number": 0,
+          "text": "Refund Policy\n\nCustomers may receive a full refund when they request it within 30 days of purchase and provide an order number. Purchases older than 30 days are not eligible for a refund. Digital gift cards cannot be refunded.",
+          "score": 0.5585110187530518
+        }
+      ]
+    },
+    {
+      "id": "missing_06",
+      "question": "What payment methods are accepted?",
+      "expected_sources": [],
+      "expected_fact_groups": [],
+      "expected_retrieval_keywords": [],
+      "should_abstain": true,
+      "top_1_retrieval_pass": null,
+      "top_k_retrieval_pass": null,
+      "source_pass": null,
+      "answer_pass": null,
+      "abstention_pass": true,
+      "overall_pass": true,
+      "citations": [],
+      "retrieved_sources": [
+        "refund_policy.txt",
+        "shipping_policy.txt"
+      ],
+      "failure_reasons": [],
+      "answer": "Not enough information in the documents.",
+      "retrieved_chunks": [
+        {
+          "source": "refund_policy.txt",
+          "chunk_number": 0,
+          "text": "Refund Policy\n\nCustomers may receive a full refund when they request it within 30 days of purchase and provide an order number. Purchases older than 30 days are not eligible for a refund. Digital gift cards cannot be refunded.",
+          "score": 0.5306636691093445
+        },
+        {
+          "source": "shipping_policy.txt",
+          "chunk_number": 0,
+          "text": "Shipping Policy\n\nStandard shipping takes 5 to 7 business days. Express shipping takes 1 to 2 business days. Orders are processed within one business day, excluding public holidays.",
+          "score": 0.5298612117767334
+        }
+      ]
+    }
+  ]
+}
